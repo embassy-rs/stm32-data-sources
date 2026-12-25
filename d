@@ -19,6 +19,7 @@ case "$CMD" in
         ./d download-headers
         ./d download-cubedb
         ./d download-cubeprogdb
+        ./d download-venc
     ;;
     download-mcufinder)
         mkdir -p mcufinder
@@ -57,6 +58,15 @@ case "$CMD" in
     download-cubeprogdb)
         rm -rf cubeprogdb
         git clone --depth 1 https://github.com/embassy-rs/stm32cubeprog-database.git cubeprogdb
+    ;;
+    download-venc)
+        # Register tables of the VeriSilicon video encoder in the STM32N6.
+        rm -rf ./git/STM32CubeN6
+        git clone --depth 1 --filter=blob:none --sparse https://github.com/STMicroelectronics/STM32CubeN6 git/STM32CubeN6
+        git -C git/STM32CubeN6 sparse-checkout set Middlewares/Third_Party/VideoEncoder/inc
+        rm -rf venc
+        mkdir -p venc
+        cp git/STM32CubeN6/Middlewares/Third_Party/VideoEncoder/inc/{encswhwregisters,reg_table_v7}.h venc
     ;;
     *)
         echo "unknown command"
